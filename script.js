@@ -6,8 +6,10 @@
 'use strict';
 
 /* ── EmailJS Init ───────────────────────────────────────────── */
-(function () {
-  emailjs.init('igtLaANg-bbxxNDWR'); // ← Replace with your EmailJS Public Key
+(function(){
+emailjs.init({
+publicKey: 'igtLaANg-bbxxNDWR',
+});
 })();
 
 /* ══════════════════════════════════════════════════════════════

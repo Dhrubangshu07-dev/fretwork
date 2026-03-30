@@ -7,7 +7,7 @@
 
 /* ── EmailJS Init ───────────────────────────────────────────── */
 (function () {
-  emailjs.init('YOUR_EMAILJS_PUBLIC_KEY'); // ← Replace with your EmailJS Public Key
+  emailjs.init('igtLaANg-bbxxNDWR'); // ← Replace with your EmailJS Public Key
 })();
 
 /* ══════════════════════════════════════════════════════════════
@@ -352,8 +352,8 @@
          - Template ID → from EmailJS dashboard
          ───────────────────────────────────────────────── */
       await emailjs.send(
-        'YOUR_SERVICE_ID',    // ← Replace with your EmailJS Service ID
-        'YOUR_TEMPLATE_ID',   // ← Replace with your EmailJS Template ID
+        'service_5srkdmj',    // ← Replace with your EmailJS Service ID
+        'template_hkkod8o',   // ← Replace with your EmailJS Template ID
         templateParams
       );
 

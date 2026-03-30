@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fretwork & Fire — A Single Passion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ CURSOR ═══════════════════════════════ -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">🎸</span>
+        <span class="logo-text">Fretwork <span class="fire">&amp; Fire</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#offer" class="nav-link">What We Offer</a></li>
+        <li><a href="#courses" class="nav-link">Courses</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get Started</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero" id="home">
+    <!-- Particle Canvas -->
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+
+    <!-- Background layers -->
+    <div class="hero-bg">
+      <div class="hero-bg-img"></div>
+      <div class="hero-gradient"></div>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <!-- Floating music notes -->
+    <div class="notes-layer" aria-hidden="true">
+      <span class="note n1">♩</span>
+      <span class="note n2">♪</span>
+      <span class="note n3">♫</span>
+      <span class="note n4">♬</span>
+      <span class="note n5">𝄞</span>
+      <span class="note n6">♩</span>
+      <span class="note n7">♪</span>
+      <span class="note n8">♫</span>
+      <span class="note n9">♬</span>
+      <span class="note n10">𝄞</span>
+    </div>
+
+    <!-- Sound wave SVG -->
+    <div class="soundwave-wrap" aria-hidden="true">
+      <svg class="soundwave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path class="wave-path w1" d="M0,60 C150,20 350,100 600,60 C850,20 1050,100 1200,60" fill="none" stroke="rgba(205,133,63,0.18)" stroke-width="2"/>
+        <path class="wave-path w2" d="M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60" fill="none" stroke="rgba(255,100,0,0.12)" stroke-width="1.5"/>
+        <path class="wave-path w3" d="M0,60 C100,10 300,110 600,60 C900,10 1100,110 1200,60" fill="none" stroke="rgba(255,215,0,0.08)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        Professional Guitar Institute
+      </div>
+      <h1 class="hero-title reveal">
+        <span class="title-line line1">Fretwork</span>
+        <span class="title-amp">&amp;</span>
+        <span class="title-line line2">Fire</span>
+      </h1>
+      <p class="hero-sub reveal">A Single Passion</p>
+      <p class="hero-desc reveal">
+        Professional Guitar Training — Offline Experience Now Online.<br>
+        Master the art of guitar with expert mentorship and structured learning.
+      </p>
+      <div class="hero-btns reveal">
+        <a href="#contact" class="btn btn-primary">
+          <span>Join Now</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">
+          <span>Book Free Demo</span>
+        </a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-num" data-count="500">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-count="5">0</span>
+          <span class="stat-label">Music Styles</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-count="100">0</span><span class="stat-plus">%</span>
+          <span class="stat-label">Passion</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Guitar -->
+    <div class="guitar-float" aria-hidden="true">
+      <div class="guitar-glow"></div>
+      <svg class="guitar-svg" viewBox="0 0 220 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Guitar Body -->
+        <defs>
+          <radialGradient id="bodyGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c8753a"/>
+            <stop offset="40%" stop-color="#8B4513"/>
+            <stop offset="100%" stop-color="#3d1a00"/>
+          </radialGradient>
+          <radialGradient id="holeGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1a0800"/>
+            <stop offset="100%" stop-color="#0d0400"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="neckGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5c2d0a"/>
+            <stop offset="50%" stop-color="#8B5e3c"/>
+            <stop offset="100%" stop-color="#5c2d0a"/>
+          </linearGradient>
+          <linearGradient id="stringGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e8d5b7" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#a89070" stop-opacity="0.6"/>
+          </linearGradient>
+        </defs>
+        <!-- Headstock -->
+        <rect x="82" y="10" width="56" height="80" rx="6" fill="url(#neckGrad)" filter="url(#glow)"/>
+        <!-- Tuning Pegs -->
+        <circle cx="78" cy="25" r="6" fill="#d4af37" filter="url(#glow)"/>
+        <circle cx="78" cy="45" r="6" fill="#d4af37" filter="url(#glow)"/>
+        <circle cx="78" cy="65" r="6" fill="#d4af37" filter="url(#glow)"/>
+        <circle cx="142" cy="25" r="6" fill="#d4af37" filter="url(#glow)"/>
+        <circle cx="142" cy="45" r="6" fill="#d4af37" filter="url(#glow)"/>
+        <circle cx="142" cy="65" r="6" fill="#d4af37" filter="url(#glow)"/>
+        <!-- Nut -->
+        <rect x="85" y="88" width="50" height="6" rx="2" fill="#f5e6c8"/>
+        <!-- Neck -->
+        <rect x="88" y="92" width="44" height="220" rx="4" fill="url(#neckGrad)"/>
+        <!-- Frets -->
+        <line x1="88" y1="120" x2="132" y2="120" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <line x1="88" y1="148" x2="132" y2="148" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <line x1="88" y1="174" x2="132" y2="174" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <line x1="88" y1="198" x2="132" y2="198" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <line x1="88" y1="220" x2="132" y2="220" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <line x1="88" y1="240" x2="132" y2="240" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <line x1="88" y1="258" x2="132" y2="258" stroke="#d4af37" stroke-width="1.5" opacity="0.7"/>
+        <!-- Fret dots -->
+        <circle cx="110" cy="160" r="3.5" fill="#f5e6c8" opacity="0.7"/>
+        <circle cx="110" cy="210" r="3.5" fill="#f5e6c8" opacity="0.7"/>
+        <!-- Body upper bout -->
+        <ellipse cx="110" cy="342" rx="75" ry="65" fill="url(#bodyGrad)" filter="url(#glow)"/>
+        <!-- Waist -->
+        <rect x="72" y="330" width="76" height="60" fill="url(#bodyGrad)"/>
+        <!-- Body lower bout -->
+        <ellipse cx="110" cy="430" rx="90" ry="85" fill="url(#bodyGrad)" filter="url(#glow)"/>
+        <!-- Body highlight -->
+        <ellipse cx="95" cy="415" rx="30" ry="50" fill="rgba(255,200,120,0.08)"/>
+        <!-- Sound hole -->
+        <circle cx="110" cy="390" r="32" fill="url(#holeGrad)" stroke="#8B5e3c" stroke-width="2"/>
+        <circle cx="110" cy="390" r="28" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
+        <!-- Rosette -->
+        <circle cx="110" cy="390" r="30" fill="none" stroke="#c8953a" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.6"/>
+        <!-- Bridge -->
+        <rect x="85" y="450" width="50" height="12" rx="3" fill="#5c2d0a" stroke="#d4af37" stroke-width="0.5"/>
+        <!-- Saddle -->
+        <rect x="87" y="452" width="46" height="4" rx="1" fill="#f5e6c8" opacity="0.8"/>
+        <!-- Strings -->
+        <line x1="95" y1="94" x2="95" y2="458" stroke="url(#stringGrad)" stroke-width="0.8" opacity="0.8"/>
+        <line x1="101" y1="94" x2="101" y2="458" stroke="url(#stringGrad)" stroke-width="0.9" opacity="0.8"/>
+        <line x1="107" y1="94" x2="107" y2="458" stroke="url(#stringGrad)" stroke-width="1" opacity="0.8"/>
+        <line x1="113" y1="94" x2="113" y2="458" stroke="url(#stringGrad)" stroke-width="1.1" opacity="0.8"/>
+        <line x1="119" y1="94" x2="119" y2="458" stroke="url(#stringGrad)" stroke-width="1.3" opacity="0.8"/>
+        <line x1="125" y1="94" x2="125" y2="458" stroke="url(#stringGrad)" stroke-width="1.5" opacity="0.8"/>
+        <!-- Strap pin -->
+        <circle cx="110" cy="510" r="5" fill="#8B5e3c" stroke="#d4af37" stroke-width="1"/>
+        <circle cx="110" cy="180" r="4" fill="#8B5e3c" stroke="#d4af37" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue">
+      <span>Scroll to Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+  <section class="section about-section" id="about">
+    <div class="section-bg-deco" aria-hidden="true">
+      <div class="deco-circle dc1"></div>
+      <div class="deco-circle dc2"></div>
+    </div>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left fade-in">
+          <div class="section-eyebrow">Our Story</div>
+          <h2 class="section-title">Born From <em>Passion,</em><br>Built For <em>Mastery</em></h2>
+          <div class="about-text-block glass-card">
+            <p class="about-lead">
+              Fretwork &amp; Fire is a professional guitar institute bringing the structured offline learning experience online — with expert mentorship and performance-based growth.
+            </p>
+            <p class="about-body">
+              Every lesson is crafted to feel personal, structured, and alive. We believe great guitar playing isn't just about technique — it's about finding your voice on the fretboard and letting it burn bright.
+            </p>
+            <div class="about-tags">
+              <span class="tag">Rock</span>
+              <span class="tag">Blues</span>
+              <span class="tag">Jazz</span>
+              <span class="tag">Metal</span>
+              <span class="tag">Folk</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-right fade-in">
+          <div class="about-visual">
+            <div class="av-card glass-card">
+              <div class="av-icon">🎸</div>
+              <h3>Expert Mentorship</h3>
+              <p>One dedicated instructor, fully invested in your journey.</p>
+            </div>
+            <div class="av-card glass-card">
+              <div class="av-icon">🔥</div>
+              <h3>Performance-Based Growth</h3>
+              <p>Learn by doing, tracked by real musical milestones.</p>
+            </div>
+            <div class="av-card glass-card av-card-wide">
+              <div class="av-icon">🎵</div>
+              <h3>Offline Quality, Online Convenience</h3>
+              <p>Studio-structured lessons delivered wherever you are.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ WHAT WE OFFER ═══════════════════════════════ -->
+  <section class="section offer-section" id="offer">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">What We Offer</div>
+        <h2 class="section-title">Everything You Need<br>to <em>Ignite Your Playing</em></h2>
+        <p class="section-sub">A complete learning ecosystem built around your musical journey.</p>
+      </div>
+      <div class="offer-grid">
+
+        <div class="offer-card glass-card fade-in">
+          <div class="offer-icon-wrap">
+            <div class="offer-icon">👨‍🎓</div>
+            <div class="icon-ring"></div>
+          </div>
+          <h3>Single Dedicated Instructor</h3>
+          <p>One expert, one student focus. No rotating teachers, no confusion — just consistent, personalised guidance that tracks your exact progress and pushes you at the right pace.</p>
+          <div class="offer-tag">Personalised</div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="offer-card glass-card fade-in">
+          <div class="offer-icon-wrap">
+            <div class="offer-icon">🕐</div>
+            <div class="icon-ring"></div>
+          </div>
+          <h3>Fun &amp; Flexible Learning</h3>
+          <p>Schedule sessions around your life. Learn at your own pace with a curriculum that adapts to your goals — whether you practice 20 minutes or 2 hours a day.</p>
+          <div class="offer-tag">Flexible</div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="offer-card glass-card fade-in offer-card-wide">
+          <div class="offer-icon-wrap">
+            <div class="offer-icon">🎼</div>
+            <div class="icon-ring"></div>
+          </div>
+          <h3>Diverse Music Styles</h3>
+          <p>From soulful blues bends to shredding metal riffs, smooth jazz voicings to folk fingerpicking — explore every dimension of the guitar across five distinct styles.</p>
+          <div class="style-pills">
+            <span>🤘 Rock</span>
+            <span>🎵 Blues</span>
+            <span>🎷 Jazz</span>
+            <span>⚡ Metal</span>
+            <span>🌿 Folk</span>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ WHY JOIN ═══════════════════════════════ -->
+  <section class="section why-section" id="why">
+    <div class="section-bg-deco" aria-hidden="true">
+      <div class="deco-wave"></div>
+    </div>
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Why Join Us</div>
+        <h2 class="section-title">Your Reasons to<br><em>Pick Up &amp; Play</em></h2>
+      </div>
+      <div class="why-grid">
+
+        <div class="why-card glass-card fade-in">
+          <div class="why-num">01</div>
+          <div class="why-icon">🎵</div>
+          <h3>Play Your Favourite Songs</h3>
+          <p>Start learning the music you already love. Our curriculum blends technique with real songs — so every lesson feels rewarding from day one.</p>
+          <div class="why-line"></div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="why-card glass-card fade-in">
+          <div class="why-num">02</div>
+          <div class="why-icon">📈</div>
+          <h3>Step-by-Step Progress</h3>
+          <p>A structured path from open chords to complex solos. Every skill builds on the last — no gaps, no confusion, just steady musical growth you can feel.</p>
+          <div class="why-line"></div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="why-card glass-card fade-in">
+          <div class="why-num">03</div>
+          <div class="why-icon">🌍</div>
+          <h3>Global Community</h3>
+          <p>Connect with fellow guitar enthusiasts from around the world. Share riffs, get feedback, join jams, and grow alongside a passionate community of players.</p>
+          <div class="why-line"></div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="why-card glass-card fade-in">
+          <div class="why-num">04</div>
+          <div class="why-icon">📡</div>
+          <h3>Live Sessions</h3>
+          <p>Real-time lessons with your instructor. Ask questions, get instant corrections, and experience the energy of a live music lesson — from anywhere.</p>
+          <div class="why-line"></div>
+          <div class="card-glow"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ COURSES ═══════════════════════════════ -->
+  <section class="section courses-section" id="courses">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Our Courses</div>
+        <h2 class="section-title">Find Your<br><em>Perfect Starting Point</em></h2>
+        <p class="section-sub">Structured programmes for every stage of your guitar journey.</p>
+      </div>
+      <div class="courses-grid">
+
+        <div class="course-card fade-in">
+          <div class="course-img-wrap">
+            <div class="course-img ci-beginner">
+              <div class="course-img-overlay"></div>
+              <div class="course-level-badge">Level 1</div>
+              <div class="course-emoji-bg">🎸</div>
+            </div>
+          </div>
+          <div class="course-body">
+            <div class="course-level">Beginner</div>
+            <h3>Beginner Guitar</h3>
+            <p>Learn the fundamentals — open chords, strumming patterns, basic music theory, and your first songs. The perfect foundation.</p>
+            <ul class="course-features">
+              <li>✦ Open Chords &amp; Power Chords</li>
+              <li>✦ Strumming Patterns</li>
+              <li>✦ Music Theory Basics</li>
+              <li>✦ First Songs</li>
+            </ul>
+            <a href="#contact" class="btn btn-course">Enroll Now</a>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="course-card course-featured fade-in">
+          <div class="featured-badge">Most Popular</div>
+          <div class="course-img-wrap">
+            <div class="course-img ci-intermediate">
+              <div class="course-img-overlay"></div>
+              <div class="course-level-badge">Level 2</div>
+              <div class="course-emoji-bg">🎶</div>
+            </div>
+          </div>
+          <div class="course-body">
+            <div class="course-level">Intermediate</div>
+            <h3>Intermediate Guitar</h3>
+            <p>Elevate your playing with barre chords, scales, improvisation, and genre-specific techniques across multiple styles.</p>
+            <ul class="course-features">
+              <li>✦ Barre Chords &amp; Scales</li>
+              <li>✦ Improvisation Basics</li>
+              <li>✦ Genre Techniques</li>
+              <li>✦ Song Arrangements</li>
+            </ul>
+            <a href="#contact" class="btn btn-course">Enroll Now</a>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+
+        <div class="course-card fade-in">
+          <div class="course-img-wrap">
+            <div class="course-img ci-advanced">
+              <div class="course-img-overlay"></div>
+              <div class="course-level-badge">Level 3</div>
+              <div class="course-emoji-bg">🔥</div>
+            </div>
+          </div>
+          <div class="course-body">
+            <div class="course-level">Advanced</div>
+            <h3>Advanced Guitar</h3>
+            <p>Master advanced techniques — sweep picking, complex theory, studio-ready playing, and performance preparation.</p>
+            <ul class="course-features">
+              <li>✦ Advanced Techniques</li>
+              <li>✦ Complex Harmony</li>
+              <li>✦ Performance &amp; Stage Presence</li>
+              <li>✦ Original Composition</li>
+            </ul>
+            <a href="#contact" class="btn btn-course">Enroll Now</a>
+          </div>
+          <div class="card-glow"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section class="section contact-section" id="contact">
+    <div class="section-bg-deco" aria-hidden="true">
+      <div class="deco-circle dc3"></div>
+    </div>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <div class="section-eyebrow">Get In Touch</div>
+          <h2 class="section-title">Ready to Start<br>Your <em>Journey?</em></h2>
+          <p class="contact-sub">Drop us a message and we'll get back to you within 24 hours. Or book your free demo lesson right now.</p>
+          <div class="contact-links">
+            <a href="https://wa.me/919330717538?text=Hello%2C+I+want+to+join+Fretwork+%26+Fire+Guitar+Classes" class="contact-item" target="_blank" rel="noopener">
+              <div class="ci-icon">💬</div>
+              <div>
+                <span class="ci-label">WhatsApp Us</span>
+                <span class="ci-value">+91 93307 17538</span>
+              </div>
+            </a>
+            <div class="contact-item">
+              <div class="ci-icon">📧</div>
+              <div>
+                <span class="ci-label">Email Us</span>
+                <span class="ci-value">sahadhrubo07@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon">🎸</div>
+              <div>
+                <span class="ci-label">Free Demo</span>
+                <span class="ci-value">Book a no-commitment trial lesson</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap fade-in">
+          <div class="glass-card contact-form-card">
+            <h3>Send Us a Message</h3>
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="name" />
+                <div class="field-line"></div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john@email.com" required autocomplete="email" />
+                <div class="field-line"></div>
+              </div>
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell us about your guitar experience and goals..." required></textarea>
+                <div class="field-line"></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                <span id="btnText">Send Message</span>
+                <svg id="btnArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <div id="btnLoader" class="btn-loader" style="display:none">
+                  <div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div>
+                </div>
+              </button>
+              <div id="formStatus" class="form-status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+        <path d="M0,40 C300,80 900,0 1200,40 L1200,80 L0,80 Z" fill="rgba(20,8,2,0.8)"/>
+      </svg>
+    </div>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span>🎸</span>
+        <span>Fretwork <span class="fire">&amp; Fire</span></span>
+      </div>
+      <p class="footer-tagline">A Single Passion — Ignite Yours Today</p>
+      <div class="footer-notes" aria-hidden="true">
+        <span>♩</span><span>♪</span><span>♫</span><span>♬</span><span>𝄞</span>
+      </div>
+      <p class="footer-copy">© 2025 Fretwork &amp; Fire. All rights reserved. Made with 🔥 &amp; 🎸</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════ WHATSAPP FLOAT ═══════════════════════════════ -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/919330717538?text=Hello%2C+I+want+to+join+Fretwork+%26+Fire+Guitar+Classes"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg class="wa-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="16" fill="#25D366"/>
+      <path d="M23.5 8.5C21.7 6.7 19.3 5.7 16.8 5.7c-5.1 0-9.3 4.2-9.3 9.3 0 1.6.4 3.2 1.2 4.6L7.4 24l4.5-1.2c1.3.7 2.8 1.1 4.4 1.1 5.1 0 9.3-4.2 9.3-9.3 0-2.5-1-4.8-2.7-6.6zm-6.7 14.3c-1.4 0-2.8-.4-4-1.1l-.3-.2-2.7.7.7-2.6-.2-.3c-.8-1.2-1.2-2.7-1.2-4.2 0-4.3 3.5-7.8 7.8-7.8 2.1 0 4 .8 5.5 2.3 1.5 1.5 2.3 3.4 2.3 5.5-.1 4.3-3.6 7.7-7.9 7.7zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4 0-.2 0-.3-.1-.4-.1-.2-.5-1.2-.7-1.6-.2-.4-.4-.3-.5-.3h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.3c.1.2 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.5-.3z" fill="white"/>
+    </svg>
+    <div class="wa-pulse"></div>
+    <span class="wa-label">Join Now</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
